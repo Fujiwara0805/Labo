@@ -345,6 +345,13 @@ const HomePage = ({ navigateTo }: { navigateTo: NavigateFn }) => {
             className="group block border-2 border-black bg-white hover:bg-black transition-colors duration-300"
           >
             <div className="flex flex-col lg:flex-row lg:items-center gap-6 sm:gap-8 p-6 sm:p-8 md:p-10 lg:p-12">
+              {latestNews.images?.[0] && (
+                <img
+                  src={latestNews.images[0].src}
+                  alt={latestNews.images[0].alt}
+                  className="w-full max-w-[220px] sm:max-w-[240px] lg:w-48 aspect-[3/4] object-cover border border-gray-200 shrink-0"
+                />
+              )}
               <div className="flex-1">
                 <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                   <Megaphone className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500 group-hover:text-gray-300 transition-colors" strokeWidth={1.5} />
@@ -501,6 +508,13 @@ const HomePage = ({ navigateTo }: { navigateTo: NavigateFn }) => {
                 transition={{ delay: index * 0.1 }}
                 className="bg-white p-5 sm:p-6 md:p-8 lg:p-10 flex flex-col min-h-[260px] hover:bg-gray-50 transition-colors"
               >
+                {item.images?.[0] && (
+                  <img
+                    src={item.images[0].src}
+                    alt={item.images[0].alt}
+                    className="w-full aspect-[4/3] object-cover object-top border border-gray-100 mb-5 sm:mb-6"
+                  />
+                )}
                 <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
                   <time className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-gray-400">{item.date}</time>
                   <span className="text-[10px] font-bold tracking-widest text-gray-500 border border-gray-200 px-2 py-1">
@@ -820,9 +834,22 @@ const NewsPage = () => {
                 <h3 className="text-xl sm:text-2xl md:text-3xl font-serif font-medium text-black leading-tight mb-3 sm:mb-4">
                   {item.title}
                 </h3>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-light">
-                  {item.description}
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-light whitespace-pre-line">
+                  {item.body ?? item.description}
                 </p>
+                {item.images && (
+                  <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    {item.images.map((image) => (
+                      <img
+                        key={image.src}
+                        src={image.src}
+                        alt={image.alt}
+                        loading="lazy"
+                        className="w-full h-auto border border-gray-100"
+                      />
+                    ))}
+                  </div>
+                )}
                 {item.href && (
                   <a
                     href={item.href}

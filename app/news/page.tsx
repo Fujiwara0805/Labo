@@ -56,9 +56,22 @@ export default function NewsPage() {
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-serif font-medium leading-tight mb-3 sm:mb-4">
                     {item.title}
                   </h2>
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-light">
-                    {item.description}
+                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-light whitespace-pre-line">
+                    {item.body ?? item.description}
                   </p>
+                  {item.images && (
+                    <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                      {item.images.map((image) => (
+                        <img
+                          key={image.src}
+                          src={image.src}
+                          alt={image.alt}
+                          loading="lazy"
+                          className="w-full h-auto border border-gray-100"
+                        />
+                      ))}
+                    </div>
+                  )}
                   {item.href && (
                     <a
                       href={item.href}
