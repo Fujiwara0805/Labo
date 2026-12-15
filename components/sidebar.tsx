@@ -4,24 +4,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Building2, Sparkles, MapPin, Users, Mail, Menu, X, ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
+
+const subscribeHash = (onChange: () => void) => {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+};
+const getHash = () => window.location.hash;
+const getServerHash = () => '';
 
 export function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const [hash, setHash] = useState('');
+  // URL の #ハッシュを購読する（サーバー描画時は空文字）
+  const hash = useSyncExternalStore(subscribeHash, getHash, getServerHash);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setHash(window.location.hash);
-      const handleHashChange = () => {
-        setHash(window.location.hash);
-      };
-      window.addEventListener('hashchange', handleHashChange);
-      return () => window.removeEventListener('hashchange', handleHashChange);
-    }
-  }, []);
 
   const menuItems = [
     { label: 'TOP', href: '/#hero', icon: Sparkles, isPage: false },
