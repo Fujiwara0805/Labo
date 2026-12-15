@@ -198,8 +198,7 @@ const flowSteps = [
 const faqs = [
   { q: '相談だけでも大丈夫ですか？', a: 'はい、もちろんです。「AIで何かできないか」「こんなことに困っている」といった構想段階のご相談も歓迎しています。' },
   { q: '大分県外からの依頼にも対応していますか？', a: 'オンラインでの勉強会・コンサルティング・打ち合わせに対応しています。対面での実施も、内容や日程に応じてご相談ください。' },
-  { q: 'AIの知識がまったくなくても勉強会を依頼できますか？', a: 'はい。参加される方のレベルに合わせて、基礎から丁寧に内容を組み立てます。' },
-  { q: '開発を丸ごと依頼（受託）することはできますか？', a: '受託開発や常駐でのご支援は行っていません。お客様の声を伺いながら、最適なWebサイト・Webアプリの形を一緒に考え、進め方をご相談させていただくスタイルです。' },
+  { q: 'AIの知識がまったくなくても勉強会を依頼できますか？', a: 'はい。参加される方のニーズに合わせて、基礎から丁寧に内容を組み立てます。' },
   { q: '費用はどのくらいかかりますか？', a: 'ご依頼の内容・規模・回数によって異なります。ヒアリングのうえでお見積りをご提示しますので、まずはお気軽にお問い合わせください。' }
 ];
 
@@ -398,7 +397,7 @@ const HomePage = ({ navigateTo }: { navigateTo: NavigateFn }) => {
               大切なものが後世も残り続けること
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-gray-500 font-light mt-3 sm:mt-4 max-w-2xl mx-auto leading-relaxed">
-              地域に根ざしたソーシャルビジネスとして、<br className="hidden md:block" />
+              地域に根ざしたソーシャルビジネスとして、<br />
               小さな社会課題をビジネスで解決する道を選びました。
             </p>
           </motion.div>
@@ -410,7 +409,7 @@ const HomePage = ({ navigateTo }: { navigateTo: NavigateFn }) => {
         <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
           <SectionTitle
             title={<>Our<br className="hidden sm:block" />Products</>}
-            subtitle="地域の課題解決に向けて開発・運営する私たちの主要プロダクト"
+            subtitle="社会課題の解決に向けて開発・運営している主要プロダクト"
           />
           <div className="space-y-16 sm:space-y-20 md:space-y-28 lg:space-y-36">
             {projects.map((project, index) => {
@@ -649,7 +648,6 @@ const HomePage = ({ navigateTo }: { navigateTo: NavigateFn }) => {
                 作る前に、<span className="text-gray-500 italic">聴く</span>ことから。
               </h2>
               <p className="text-gray-400 font-light text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto px-2 sm:px-4">
-                私たちは受託開発や常駐でのご支援は行っていません。<br className="hidden md:block" />
                 FDE（Forward Deployed Engineer）のように、お客様の現場の声に耳を傾け、<br className="hidden md:block" />
                 本当に必要なWebサイト・Webアプリの形を一緒に考え、開発のご相談を承ります。
               </p>
@@ -689,7 +687,7 @@ const HomePage = ({ navigateTo }: { navigateTo: NavigateFn }) => {
         <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
           <div className="max-w-4xl mx-auto">
             <SectionTitle
-              title="こんなお悩み、ありませんか？"
+              title={<span className="text-[length:min(6.5vw,1.875rem)] sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl">こんなお悩み、ありませんか？</span>}
               subtitle="ひとつでも当てはまれば、お気軽にご相談ください。"
               align="center"
             />
@@ -779,7 +777,7 @@ const HomePage = ({ navigateTo }: { navigateTo: NavigateFn }) => {
             className="max-w-3xl mx-auto text-center"
           >
             <p className="text-[10px] sm:text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase text-gray-400 mb-3 sm:mb-4">Partnership</p>
-            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-serif font-medium text-black leading-relaxed tracking-tight mb-3 sm:mb-4 md:mb-6">
+            <h2 className="text-[length:min(4vw,1.125rem)] whitespace-nowrap sm:whitespace-normal sm:text-xl md:text-2xl lg:text-3xl font-serif font-medium text-black leading-relaxed tracking-tight mb-3 sm:mb-4 md:mb-6">
               地域課題の解決に向けて、<br className="hidden sm:block" />ご一緒しませんか。
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-gray-500 font-light leading-relaxed mb-6 sm:mb-8">
@@ -987,7 +985,7 @@ const CompanyPage = () => {
               私たちは、自社プロダクトの設計から実装・運用までを生成AIとともに進めるAIネイティブな企業です。
               この開発スタイルで培った実践知をもとに、企業・自治体・教育機関の皆さまへ、
               AI勉強会・研修、講演、AI活用コンサルティング、Webサイト・Webアプリ開発のご相談をお引き受けしています。
-              受託開発や常駐は行わず、お客様の声を伺いながら最適な形を一緒に考えるスタイルで伴走します。
+              お客様の声を伺いながら最適な形を一緒に考えるスタイルで伴走します。
             </p>
           </motion.div>
 
