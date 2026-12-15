@@ -5,14 +5,14 @@ import { z } from 'zod';
 import { INQUIRY_TYPES } from '../data/inquiry';
 
 const inquirySchema = z.object({
-  inquiryType: z.enum(INQUIRY_TYPES, { errorMap: () => ({ message: 'ご依頼の種別を選択してください' }) }),
+  inquiryType: z.enum(INQUIRY_TYPES, { error: 'ご依頼の種別を選択してください' }),
   company: z.string().trim().max(200).optional().default(''),
   name: z.string().trim().min(1, 'お名前を入力してください').max(100),
   email: z.string().trim().email('メールアドレスの形式が正しくありません').max(200),
   phone: z.string().trim().max(30).optional().default(''),
   timing: z.string().trim().max(200).optional().default(''),
   message: z.string().trim().min(1, 'ご相談内容を入力してください').max(5000),
-  agreed: z.literal(true, { errorMap: () => ({ message: 'プライバシーポリシーへの同意が必要です' }) }),
+  agreed: z.literal(true, { error: 'プライバシーポリシーへの同意が必要です' }),
   // スパム対策用のハニーポット（人間は入力しない）
   website: z.string().optional().default(''),
 });
