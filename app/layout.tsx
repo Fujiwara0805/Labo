@@ -38,7 +38,7 @@ const organizationJsonLd = {
   '@type': ['Organization', 'ProfessionalService'],
   name: '株式会社Nobody',
   alternateName: ['Nobody Inc.', 'ノーバディ'],
-  url: 'https://nobody-info.com',
+  url: 'https://www.nobody-inc.jp',
   logo: 'https://res.cloudinary.com/dz9trbwma/image/upload/v1770858047/Gemini_Generated_Image_h26lvkh26lvkh26l_p6fuop.png',
   description:
     '大分県を拠点とするAIネイティブ企業。ソーシャルビジネスとして地域課題の解決に取り組みながら、AI勉強会・研修、講演、AI活用コンサルティング、Webサイト・Webアプリ開発のご相談を承っています。',
