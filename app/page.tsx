@@ -1060,17 +1060,23 @@ const ContactPage = ({ initialType, onNavigate }: { initialType?: InquiryType; o
     e.preventDefault();
     setStatus('sending');
     setErrorMessage('');
-    const result = await submitToGoogleSheets({
-      ...form,
-      inquiryType: form.inquiryType as InquiryType,
-      agreed: form.agreed as true
-    });
-    if (result.success) {
-      setStatus('done');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
+    try {
+      const result = await submitToGoogleSheets({
+        ...form,
+        inquiryType: form.inquiryType as InquiryType,
+        agreed: form.agreed as true
+      });
+      if (result.success) {
+        setStatus('done');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setStatus('error');
+        setErrorMessage(result.error);
+      }
+    } catch {
+      // 通信の失敗などで応答が得られないとき、「送信中」のまま止まらないようにする
       setStatus('error');
-      setErrorMessage(result.error);
+      setErrorMessage('送信に失敗しました。お手数ですがメールにてお問い合わせください。');
     }
   };
 

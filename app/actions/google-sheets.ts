@@ -1,5 +1,6 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { google } from 'googleapis';
 import { z } from 'zod';
 import { INQUIRY_TYPES } from '../data/inquiry';
@@ -19,6 +20,27 @@ const inquirySchema = z.object({
 
 type InquiryInput = z.input<typeof inquirySchema>;
 
+// 同じIPからの送信を10分に5回までに制限する。
+// 回数はサーバーのメモリで数えるため、サーバーが複数に分かれる・再起動すると数え直しになる
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const recentSubmissions = new Map<string, number[]>();
+
+function isRateLimited(ip: string) {
+  const now = Date.now();
+  // 期限切れの記録を消し、メモリが増え続けないようにする
+  recentSubmissions.forEach((times, key) => {
+    const valid = times.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+    if (valid.length > 0) recentSubmissions.set(key, valid);
+    else recentSubmissions.delete(key);
+  });
+
+  const times = recentSubmissions.get(ip) ?? [];
+  if (times.length >= RATE_LIMIT_MAX) return true;
+  recentSubmissions.set(ip, [...times, now]);
+  return false;
+}
+
 export async function submitToGoogleSheets(input: InquiryInput) {
   const parsed = inquirySchema.safeParse(input);
   if (!parsed.success) {
@@ -29,6 +51,12 @@ export async function submitToGoogleSheets(input: InquiryInput) {
   // ハニーポットに入力があればボットとみなし、保存せず成功扱いにする
   if (data.website) {
     return { success: true as const };
+  }
+
+  // x-forwarded-for は Vercel が接続元のIPで上書きするため、利用者側で偽れない
+  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  if (isRateLimited(ip)) {
+    return { success: false as const, error: '短時間に続けて送信されたため、受け付けを一時停止しています。10分ほど待ってから再度お試しいただくか、メールにてお問い合わせください。' };
   }
 
   try {
@@ -89,7 +117,10 @@ export async function submitToGoogleSheets(input: InquiryInput) {
 
     return { success: true as const };
   } catch (error) {
-    console.error('Google Sheets API Error:', error);
+    // API のエラーは送信した行（名前・メール・本文）を含むため、そのまま出さず状態コードと種類だけを残す。
+    // メッセージは、設定の不備など API の応答ではないエラーのときだけ出す
+    const { status, code, message, config } = error as { status?: number; code?: string | number; message?: string; config?: unknown };
+    console.error('Google Sheets API Error:', { status, code, message: config ? undefined : message });
     return { success: false as const, error: '送信に失敗しました。お手数ですがメールにてお問い合わせください。' };
   }
 }
